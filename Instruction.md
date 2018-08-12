@@ -143,7 +143,7 @@ Now all files are downloaded and stored in 'dictionaries' folder.
 
 ## Step 3 : choose languages
 
-Only some ditionaries will be used for translation (2-40 dictionaries). They link different languages and form a graph with languages as nodes and dictionaries as edges. This step helps to choose a group of languages that are in best paths between languages in language pair we want to translate.
+Only some dictionaries will be used for translation (2-40 dictionaries). They link different languages and form a graph with languages as nodes and dictionaries as edges. This step helps to choose a group of languages that are in best paths between languages in language pair we want to translate.
 
 - Time : several seconds (if default), longer if user directory is used
 - Changed files : -
@@ -194,6 +194,8 @@ C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-spa-cat.spa-cat.dix
 - Time : 15 min
 - Changed files : -
 - New files : 'parsed' folder with changed bilingual dictionaries and 'monodix' folder with artificial monolingual dictionaries containing all words of this language that appear in all bilingual dictionaries.
+
+This step is needed because we handle complex data and direct usage of bilingual dictionaries is slow (parsing files every time) and inaccurate (different tag varinats n vs n-m for the same word). So to increase speed of further functions, we need to preprocess files to format that allows faster and more accurate work.
 
 If you know for sure what set of dictionaries you want to use, edit filelist.txt and delete those that are not relevant. This will shorten time of preprocessing. In case you are not sure, using all files is recommended.
 
