@@ -1,5 +1,31 @@
 # Instruction
 
+## Intro
+
+This tool allows bilingual dictionary enrichment using graph built from bilingual dictionaries. For exmaple, you want to translate église from French to Russian but you don't have this entry. You have: FRA_église - CAT_església, FRA_église - SPA_iglesia, CAT_església - ENG_church, SPA_iglesia - ENG_church, ENG_churh - RUS_церковь
+
+Conneting these edges you get two paths FRA_église - CAT_església - ENG_church - RUS_церковь and FRA_église - SPA_iglesia - ENG_church - RUS_церковь.
+
+
+Basic steps:
+
+- 0: installing : cloning repository, installing libraries needed
+- 1-2: downloading : updating list of dictionaries, downloading
+- 3: choosing languages : choose languages you want to use in translation
+- 4: preprocessing : dictionary data needs some changes to be used in a graph, this step prepares it for further usage
+- 5: configuration file : this file recommends what languages will be the most efficient to enrich particular language pair
+- 6: loading file : this file contains all edges of our graph and is used for faster loading graph so we can work with it
+- 7: preview : this file shows result of enrichment - all entries tht can be added. You can see coefficients of likelihood of these variants.
+- 8: convertation : this step simply creates a xml section that can be inserted in original dictionary
+
+Additional steps:
+
+- Merging dialects : if you wanted to specify all dialects (they should be treated separately), this funtion merges sections into one file with tags that name dialects.
+- Evaluation : this function calculates precision, recall and f1-score for a particular language pair. Method: leave-one-out.
+- Addition : calculates how many entries we can add
+- Example lemma search : if you want to see how it works (variants with coefficients) this is more human-readable version of translation.
+- Choosing parameters : if you want to tune parameters, this function allows trying all combinations of parameters you want to check so you achieve more accurate results.
+
 ## Step 0 : installing
 
 Please mind Python version! In this case **Python3**
@@ -11,14 +37,27 @@ Libraries:
 - NetworkX : graph library
 
 ```
+git clone https://github.com/dkbrz/GSoC_2018_final
+
+pip install requests
+pip install networkx
+pip install pygithub
+pip install tqdm
+```
+
+You can work in the virtual environment:
+
+```
+git clone https://github.com/dkbrz/GSoC_2018_final
+virtualenv -p python3 GSoC_2018_final/
+cd GSoC_2018_final/
+source bin/activate
 pip install requests
 pip install networkx
 pip install pygithub
 pip install tqdm
 ```
 ***
-
-Clone repository.
 
 Files:
 ```
@@ -54,17 +93,21 @@ https://raw.githubusercontent.com/apertium/apertium-ara-heb/master/apertium-ara-
 
 Option 1: you have Github account and you want absolutely up-to-date list of dictionaries.
 
-You need to update this list. Github has API that allows going through repositories. Number of non-authorized queries is very small (60) and there is no way to make it without authentification.
+You need to update this list. Github has API that allows going through repositories. Number of non-authorized queries is very small (60) and there is no way to make it without authentification, because there are about 300 folders we need to check to find bilingual dictionaries there.
 ```
-python graph.py update <username> <password>
+python graph.py update
 ```
+Then it will ask for username and password. Password is hidden, so no one would see it.
+
 Your username and password isn't stored it is used one time. Actions:
 - get list of Apertium repositories
 - get list of contents for each repository
 
 After running you'll see this:
 ```
-$ python graph.py update <your username> <your password>
+$ python graph.py update
+Username:    UserName
+Password:    
 4%|██▌                          | 21/490 [00:04<01:44,  4.48it/s]
 ```
 
@@ -72,7 +115,7 @@ Option 2: you don't have Github account or you're ok with current list of dictio
 
 **Step 2**
 
-- Time : 3 min
+- Time : 3 min (this depends on GitHub server beause it sends requests to it and get raw pages, may take longer)
 - Changed files : -
 - New files : 'dictionaries' folder with bilingual dictionaries
 
@@ -240,7 +283,7 @@ LR	eng	dispensation	n	spa	administración	n-f$n$n-f-sg
 ...
 ```
 
-**Step 7*
+**Step 7**
 
 - Time : ~ 5 min
 - Changed files : -
