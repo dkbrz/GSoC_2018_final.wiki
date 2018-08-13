@@ -454,6 +454,8 @@ Example:
 python graph.py example eng spa --lang spa --input input.txt --output output.txt
 ```
 
+This code uses existing 'eng-spa' loading file to load a graph file and them translates your words using this graph.
+
 input.txt
 ```
 casa
@@ -497,6 +499,13 @@ Lemma: frutilla
 ```
 
 If only input file is specified, this output file content is printed in stdout
+
+If you don't have any files for this language pair, you an specify --config --load. In this case you start from previous steps, creating config and loading files with parameters you give. If only --load, then it uses existing config file and then creates loading file and works with it.
+
+Example:
+```
+python graph.py example eng spa --lang spa --input input.txt --output output.txt --config --load --n 9 --cutoff 3
+```
 
 **Choosing parameters**
 
