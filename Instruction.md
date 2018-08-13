@@ -142,13 +142,13 @@ $ python graph.py download
 
 Now all files are downloaded and stored in 'dictionaries' folder.
 
-There were cases where some errors occured (503 TimeOut error while requesting files) so some files contained errors. 
+There were cases where some errors occured (503 TimeOut error while requesting files) so some files contained errors. In this case list of missing file will be shown to you. In this case you can try download dictionaries later.
 
 ## Step 3 : choose languages
 
 - Time : several seconds (if default), longer if user directory is used
 - Changed files : -
-- New files : filelist.txt
+- New files : filelist.txt (default name or chosen one)
 
 Create list of dictionaries that will be used for translation. The file will contain all original file paths that will be used for preproessing later.
 
@@ -156,15 +156,19 @@ Option 1: if you downloaded them:
 ```
 python graph.py list
 ```
+Or if you want other filename:
+```
+python graph.py list --output somefilename.txt
+```
 Option 2: search for dictionaries in some local folder. Give some folder name:
 ```
 python graph.py list --path C:/
 ```
-Option 3: manually create 'filelist.txt' and write absolute paths to these ditionaries.
+Option 3: manually create some file and write absolute paths to these ditionaries.
 
 If you want to specify dialects (por, nor, cat, eng) then add '--dialects True' to this function. This will divide files, e.g. spa-cat -> spa-cat + spa-val 
 
-Result example (filelist.txt):
+Result example:
 ```
 C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-afr-nld.afr-nld.dix
 C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-ara-heb.ara-heb.dix
@@ -385,7 +389,7 @@ This creates file with several sections with specified dialect tags.
 
 **Evaluation**
 
-Evaluation of pair of real translations.
+Evaluation of pair of real translations with certain parameters. For choosing parameters see section below.
 
 LR: if the right one is in translations and index < topn +0.5, index >= topn +0.01
 
@@ -424,11 +428,12 @@ python graph.py eval <lang1> <lang2> <n=10> <cutoff=4> <n_iter=3> <topn=None (au
 - cutoff : how long paths we use (4 recommended) (max)
 - n_iter : how many iterations of evaluation (word are random so there are some minor differences in results)
 - topn : how many top results for each word we consider to be right (default=None - all that in auto mode, 1 - only best match is right and other variants that can be showed - no)
+- ncheck : how many translations to check (default = 1000)
 
 Example (with default) (with set parameters)
 ```
 python graph.py eval eng spa
-python graph.py eval eng spa --n 10 --cutoff 4 --n_iter  10 --topn 1
+python graph.py eval eng spa --n 10 --cutoff 4 --n_iter  10 --topn 1 --ncheck 500
 ```
 
 Normal work:
@@ -555,15 +560,16 @@ If you want to choose parameters like cutoff, number of languages and top-N numb
 
 Evaluation (precision, recall, f1) + addition:
 ```
-python graph.py eval <lang1> <lang2> <n=10> <cutoff=4> <topn=None (auto)>
+python graph.py eval <lang1> <lang2> <n=10> <cutoff=4> <topn=None (auto)> <ncheck=1000>
 ```
 - n : number of best languages to use
 - cutoff : how long paths we use (max)
 - topn : how many top results for each word we consider to be right (default=None - all that in auto mode, 1 - only best match is right and other variants that can be showed - no) ('auto' mode is always added)
+- ncheck : how many translations to check (default = 1000)
 
 Example (with default) (with set parameters)
 ```
-python graph.py grid eng spa --n 3 5 7 9 12 --cutoff 2 3 4 5 --topn 1 2 5
+python graph.py grid eng spa --n 3 5 7 9 12 --cutoff 2 3 4 5 --topn 1 2 5 --ncheck 1000
 ```
 
 Normal work:
