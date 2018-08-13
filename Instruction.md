@@ -179,6 +179,8 @@ python graph.py recommend eng spa
 ```
 Bilingual dictionaries are sorted by similar principle as in **config** below, but less in a less accurate way - only number of lines in file is taken into consideration. But it works fine.
 
+<a href="http://www.codecogs.com/eqnedit.php?latex=x&space;=&space;\frac{1}{log_{10}DictionaryLength)}" target="_blank"><img src="http://latex.codecogs.com/gif.latex?x&space;=&space;\frac{1}{log_{10}DictionaryLength)}" title="x = \frac{1}{log_{10}DictionaryLength)}" /></a>
+
 File looks like filelist.txt and its content can be pasted into filelist.txt to make preprocessing faster.
 ```
 C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-en-es.en-es.dix
@@ -234,9 +236,7 @@ LR	fra	affaisser	vblex	spa	hundir	vblex
 
 Configuration file (list of relevant languages). It's better to write in order like in existing dictionary name.
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=$$&space;x&space;=&space;\frac&space;1{&space;log10(&space;10&space;&plus;&space;DictionaryLength&space;)}$$" target="_blank"><img src="https://latex.codecogs.com/gif.latex?$$&space;x&space;=&space;\frac&space;1{&space;log10(&space;10&space;&plus;&space;DictionaryLength&space;)}$$" title="$$ x = \frac 1{ log10( 10 + DictionaryLength )}$$" /></a>
-
-where Dictionary length = BothSides + 0.5 * LR + 0.5 * RL
+<a href="http://www.codecogs.com/eqnedit.php?latex=x&space;=&space;\frac{1}{log_{10}(10&plus;BothSides&plus;0.5*LR&plus;0.5*RL))}" target="_blank"><img src="http://latex.codecogs.com/gif.latex?x&space;=&space;\frac{1}{log_{10}(10&plus;BothSides&plus;0.5*LR&plus;0.5*RL))}" title="x = \frac{1}{log_{10}(10+BothSides+0.5*LR+0.5*RL))}" /></a>
 
 It uses these coefficients as edge length. Languages in result file are nodes from top-300 best (shortest) paths between two languages. The length of shortest path with this language is its coefficient by which these languages are sorted. This is used in 'auto' mode when you don't manually select languages and use recommended.
 
