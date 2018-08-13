@@ -195,7 +195,8 @@ C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-spa-cat.spa-cat.dix
 - Changed files : -
 - New files : 'parsed' folder with changed bilingual dictionaries and 'monodix' folder with artificial monolingual dictionaries containing all words of this language that appear in all bilingual dictionaries.
 
-This step is needed because we handle complex data and direct usage of bilingual dictionaries is slow (parsing files every time) and inaccurate (different tag varinats n vs n-m for the same word). So to increase speed of further functions, we need to preprocess files to format that allows faster and more accurate work.
+This step is needed because we handle complex data and direct usage of bilingual dictionaries is slow (parsing files every time) and inaccurate (different tag varinats n vs n-m for the same word). So to increase speed of further functions, we need to preprocess files to format that allows faster and more accurate work. In other words, dictionaries are converted to a 
+one-entry-per-line text format for easy handling by the remaining steps.
 
 If you know for sure what set of dictionaries you want to use, edit filelist.txt and delete those that are not relevant. This will shorten time of preprocessing. In case you are not sure, using all files is recommended.
 
