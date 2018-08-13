@@ -6,8 +6,9 @@ This tool allows bilingual dictionary enrichment using graph built from bilingua
 
 Conneting these edges you get two paths FRA_église - CAT_església - ENG_church - RUS_церковь and FRA_église - SPA_iglesia - ENG_church - RUS_церковь.
 
+This is a short instruction, you can have a closer look at funtion description in [docs.md](https://github.com/dkbrz/GSoC_2018_final/blob/master/tool/docs.md) or in docstrings.
 
-Basic steps:
+**Basic steps**:
 
 - 0: installing : cloning repository, installing libraries needed
 - 1-2: downloading : updating list of dictionaries, downloading
@@ -18,7 +19,7 @@ Basic steps:
 - 7: preview : this file shows result of enrichment - all entries tht can be added. You can see coefficients of likelihood of these variants.
 - 8: convertation : this step simply creates a xml section that can be inserted in original dictionary
 
-Additional steps:
+**Additional steps**:
 
 - Merging dialects : if you wanted to specify all dialects (they should be treated separately), this funtion merges sections into one file with tags that name dialects.
 - Evaluation : this function calculates precision, recall and f1-score for a particular language pair. Method: leave-one-out.
@@ -141,15 +142,15 @@ $ python graph.py download
 
 Now all files are downloaded and stored in 'dictionaries' folder.
 
-## Step 3 : choose languages
+There were cases where some errors occured (503 TimeOut error while requesting files) so some files contained errors. 
 
-Only some dictionaries will be used for translation (2-40 dictionaries). They link different languages and form a graph with languages as nodes and dictionaries as edges. This step helps to choose a group of languages that are in best paths between languages in language pair we want to translate.
+## Step 3 : choose languages
 
 - Time : several seconds (if default), longer if user directory is used
 - Changed files : -
 - New files : filelist.txt
 
-Create list of dictionaries that will be used for translation.
+Create list of dictionaries that will be used for translation. The file will contain all original file paths that will be used for preproessing later.
 
 Option 1: if you downloaded them:
 ```
@@ -168,7 +169,11 @@ Result example (filelist.txt):
 C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-afr-nld.afr-nld.dix
 C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-ara-heb.ara-heb.dix
 ```
+
 **Option**
+
+Only some dictionaries will be used for translation (2-40 dictionaries). They link different languages and form a graph with languages as nodes and dictionaries as edges. This step helps to choose a group of languages that are in best paths between languages in language pair we want to translate.
+
 - Time : several seconds
 - Changed files : -
 - New files : <LANG1>-<LANG2>-recommend file
@@ -179,7 +184,7 @@ python graph.py recommend eng spa
 ```
 Bilingual dictionaries are sorted by similar principle as in **config** below, but less in a less accurate way - only number of lines in file is taken into consideration. But it works fine.
 
-<a href="http://www.codecogs.com/eqnedit.php?latex=x&space;=&space;\frac{1}{log_{10}DictionaryLength)}" target="_blank"><img src="http://latex.codecogs.com/gif.latex?x&space;=&space;\frac{1}{log_{10}DictionaryLength)}" title="x = \frac{1}{log_{10}DictionaryLength)}" /></a>
+<a href="http://www.codecogs.com/eqnedit.php?latex=x&space;=&space;\frac{1}{log_{10}DictionaryLength}" target="_blank"><img src="http://latex.codecogs.com/gif.latex?x&space;=&space;\frac{1}{log_{10}DictionaryLength)}" title="x = \frac{1}{log_{10}DictionaryLength}" /></a>
 
 File looks like filelist.txt and its content can be pasted into filelist.txt to make preprocessing faster.
 ```
@@ -226,6 +231,10 @@ Bilingual dictionary:
 LR	fra	affaisser	vblex	spa	hundir	vblex
 	fra	affamé	adj$adj-GD-ND	spa	hambriento	adj$adj-GD-ND
 ```
+
+At this step we also handle mismatched tags in bilingual dictionaries. If we have 5 dictionaries with 'стол' as n-m and 1 with n-m-sg than tag sequence will be [n-m_n-m-sg] because n-m is more likely to be actual and enough while automatic tag selection. Moreover, when we have contradicting tags like n-f-sg and n-m we have to decide to which one we can write a sole 'n' in some dictionary (also by frequency).
+
+Warning: we can't handle GD and NG cases yet, n-m and n-GD are considered to be different entries. That's the problem.
 
 ## Step 5-8 : working with language pair
 
@@ -348,7 +357,7 @@ python graph.py convert <lang1> <lang2>
 python graph.py convert eng spa
 ```
 
-This creates result section for bilingual dictionary (example with 2 sords above):
+This creates result section for bilingual dictionary (example with 2 words above):
 ```
 <section>
     <e r="RL"><p><l>New Delhi<s n="np" /></l><r>Nueva Delhi<s n="np" /></r></p></e>
@@ -375,6 +384,32 @@ This creates file with several sections with specified dialect tags.
 ***
 
 **Evaluation**
+
+Evaluation of pair of real translations.
+
+LR: if the right one is in translations and index < topn +0.5, index >= topn +0.01
+
+The same for RL side.
+
+1: both sides right
+
+0: both sides wrong
+
+(0,1): there is some truth but not perfect translation (one-side instead of both sides or there is a translation, but with this top-n user doesn't see it as it appears in hidden candidates).
+
+One iteration of evaluation.
+
+1. Select up to 1000 random mutually unambiguous pairs where both node have an alternative way out (in other case graph doesn't work). These pairs of edges (both sides) are destroyed and algorithm will try to regenerate them.
+2. Evaluate with coefficient above using answers and regenerated candidates.
+3. Calculate precision, recall, f1
+
+```
+# all perfect to perfect+non-zero
+precision = sum(1 for i in result if i == 1) / sum(1 for i in result if i > 0)
+# all perfect to all
+recall = sum(1 for i in result if i == 1) / sum(1 for i in result)
+# usual f1
+f1 = 2 * precision * recall / (precision + recall)
 
 - Time : 4 min for each iteration
 - Changed files : config file (new), loading file (new)
@@ -412,7 +447,9 @@ Precision : 0.9811912225705329, recall : 0.939, f1-score : 0.9596320899335717
 - Changed files : config file (new), loading file (new)
 - New files : -
 
-Check how many entries we can add (one-side for 2 languages)
+Check how many entries we can add (one-side for 2 languages).
+
+Warning: (see preprocessing) we handle mismathed tags but not GD and ND cases (n-m and n-GD will be considered aas different entries).
 ```
 python graph.py add <lang1> <lang2> <n=10> <cutoff=4>
 ```
@@ -510,7 +547,7 @@ python graph.py example eng spa --lang spa --input input.txt --output output.txt
 
 **Choosing parameters**
 
-If you want to choose parameters like cutoff, number of languages and top-N number you can run grid search with all combinations of parameters. It shows how many entries you can add, precision, recall and f1-score.
+If you want to choose parameters like cutoff, number of languages and top-N number you can run grid search with all combinations of parameters. It shows how many entries you can add, precision, recall and f1-score. More detailed explanation may be found in 'addition' and 'evaluation' sections. All principles are the same, there are minor changes in visual appearance and details.
 
 - Time : from several minutes (depending on how many combinations of parameters)
 - Changed or new files : config file (new), loading file (new)
