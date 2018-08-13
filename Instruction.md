@@ -184,7 +184,7 @@ python graph.py recommend eng spa
 ```
 Bilingual dictionaries are sorted by similar principle as in **config** below, but less in a less accurate way - only number of lines in file is taken into consideration. But it works fine.
 
-<a href="http://www.codecogs.com/eqnedit.php?latex=x&space;=&space;\frac{1}{log_{10}DictionaryLength}" target="_blank"><img src="http://latex.codecogs.com/gif.latex?x&space;=&space;\frac{1}{log_{10}DictionaryLength)}" title="x = \frac{1}{log_{10}DictionaryLength}" /></a>
+<a href="http://www.codecogs.com/eqnedit.php?latex=x&space;=&space;\frac{1}{log_{10}DictionaryLength}" target="_blank"><img src="http://latex.codecogs.com/gif.latex?x&space;=&space;\frac{1}{log_{10}DictionaryLength}" title="x = \frac{1}{log_{10}DictionaryLength}" /></a>
 
 File looks like filelist.txt and its content can be pasted into filelist.txt to make preprocessing faster.
 ```
@@ -410,6 +410,7 @@ precision = sum(1 for i in result if i == 1) / sum(1 for i in result if i > 0)
 recall = sum(1 for i in result if i == 1) / sum(1 for i in result)
 # usual f1
 f1 = 2 * precision * recall / (precision + recall)
+```
 
 - Time : 4 min for each iteration
 - Changed files : config file (new), loading file (new)
@@ -566,6 +567,7 @@ python graph.py grid eng spa --n 3 5 7 9 12 --cutoff 2 3 4 5 --topn 1 2 5
 ```
 
 Normal work:
+
 ```
 $ python graph.py grid eng spa --n 3 5 7 9 12 --cutoff 2 3 4 5 --topn 1 2 5
 n: 3    cutoff: 2
@@ -586,7 +588,5 @@ topn: 2  N items: 1000          Precision : 0.9614583333333333, recall : 0.923, 
 topn: 5  N items: 1000          Precision : 0.9905759162303664, recall : 0.946, f1-score : 0.9677749360613811
 topn: None       N items: 1000          Precision : 0.9728317659352143, recall : 0.931, f1-score : 0.9514563106796118
 ===============================================================
-
 ... etc...
-
 ```
