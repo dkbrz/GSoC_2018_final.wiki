@@ -5,6 +5,7 @@
 1. Finish some function descriptions
 2. Update instructions on Apertium wiki
 3. Leave one evaluation variant (grid, othera do the same)
+4. Release on Apertium Github. Synchronization and how to contribute
 
 ### Major
 
