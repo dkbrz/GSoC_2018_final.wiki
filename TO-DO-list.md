@@ -1,9 +1,9 @@
-## TO-Do list
+# TO-Do list
 
-### Minor 
+## Minor 
 
 1. Finish some function descriptions
-2. Update instructions on Apertium wiki
+2. Update instructions on Apertium wiki (finish Githib and copy changes)
 3. Leave one evaluation variant (grid, others do the same)
 
 The last version of evaluation (**grid** that shows how many entries we can add and precision/recall) does the same as **addtition** and **eval**. So they can be deleted because grid with one option of each parameter does the same.
@@ -12,11 +12,13 @@ The last version of evaluation (**grid** that shows how many entries we can add 
 
 Create a repository on Apertium Github that will be the official version of instrument so any user may find it there.
 
-### Major
+## Major
 
 1. More elegant work with dialects.
 
-Add new attribute to **Word** class object that would represent dialect information. Complications: 
+Add new attribute to **Word** class object that would represent dialect information. 
+
+Complications: 
 - search (another comparison by this rare attribute will inrease time to process words), 
 - dialect information (some files represent dialects, so they have to be parsed with automatic addition of dialet attribute + tables of dialect and languages), 
 - memory (this attribute must be optional to save memory)
