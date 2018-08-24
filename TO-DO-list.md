@@ -23,5 +23,13 @@ Add new attribute to **Word** class object that would represent dialect informat
 - divide all dialect entries (in cat(?) there were labels that join information about dialect like vr="val_gva val_uni" that have to be parsed differently from nno|nob)
 
 2. Sorting by frequency. Use Apertium instrument and link its output with mine.
-3. Different folders for language pairs. Something like sessions. 
-4. (3) some file work. Check dependent files and use more mobile way.
+
+Integrate this [instrument](http://wiki.apertium.org/wiki/Make_a_frequency_list#Lemmas)
+
+3. Different folders for language pairs. Something like sessions. Check dependent files and use more mobile way.
+
+All files are stored in main folder with program files. That is ok for the developer of one languges pair, but if a person works with several ones, this have to be saperated to different folders.
+
+- create a folder for a language pair 
+- store all new working files (stats, languages, parsed dictionaries etc) there
+- this folder should be sharable so if anyone would like to use the same state this can be shared and run with these files on another computer
