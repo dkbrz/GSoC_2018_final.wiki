@@ -2,9 +2,9 @@
 
 ## Minor 
 
-1. Finish some function descriptions
-2. Update instructions on Apertium wiki (finish Githib and copy changes)
-3. Leave one evaluation variant (grid, others do the same)
+1. Finish some function descriptions (the last ones)
+2. Update instructions on Apertium wiki (finish Githib and copy changes with proper formatting)
+3. Leave only one evaluation variant (grid, others do the same)
 
 The last version of evaluation (**grid** that shows how many entries we can add and precision/recall) does the same as **addtition** and **eval**. So they can be deleted because grid with one option of each parameter does the same.
 
@@ -27,6 +27,10 @@ Complications:
 2. Sorting by frequency. Use Apertium instrument and link its output with mine.
 
 Integrate this [instrument](http://wiki.apertium.org/wiki/Make_a_frequency_list#Lemmas)
+
+- find parameters that give the most useful output
+- how to handle all information we get from it
+- add links and instructions from that tool and settings that are relevant to this project
 
 3. Different folders for language pairs. Something like sessions. Check dependent files and use more mobile way.
 
